@@ -139,7 +139,13 @@ func _disconnect_signals() -> void:
 	# returns connections to callables created using .bindv() on this object's
 	# methods.
 	for connection in get_incoming_connections():
-		connection["signal"].disconnect(connection["callable"])
+		var connection_signal: Signal = connection["signal"]
+		var object = connection_signal.get_object()
+		if object is not Button:
+			continue
+		var button: Button = object
+		if connection_signal == button.pressed:
+			connection["signal"].disconnect(connection["callable"])
 
 
 # Override
