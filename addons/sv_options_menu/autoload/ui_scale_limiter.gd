@@ -11,15 +11,11 @@ var _options_config: OptionsConfig
 
 var _started := false
 
-# Override
-func _ready() -> void:
-	if OptionsConfigProvider.get_config().auto_start:
-		start()
-
 
 func start() -> void:
 	if _started:
 		push_error("Attempted to start UI Scale Limiter twice.")
+		return
 	
 	_configure()
 	

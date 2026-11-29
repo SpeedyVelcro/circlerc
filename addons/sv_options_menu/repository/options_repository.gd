@@ -44,7 +44,7 @@ func load_options() -> GameOptions:
 
 func _read_options_from_disk() -> GameOptions:
 	if not FileAccess.file_exists(_path):
-		push_warning("Options file did not exist at path \"%s\", using new options instead." % _path)
+		print("Options file did not exist at path \"%s\", using new options instead." % _path)
 		return GameOptions.new()
 	
 	var file := FileAccess.open(_path, FileAccess.READ)
