@@ -159,12 +159,18 @@ jobs:
             --repo "${{ github.repository }}"
       - name: Checkout Repo
         uses: actions/checkout@v7
-      - name: Copy patch notes
+      - name: Copy Release Notes
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          notes_file=release-notes/$(if [ -f release-notes/${{ needs.get-tag.outputs.tag }}.md ]; then echo "${{ needs.get-tag.outputs.tag }}.md"; else echo "latest.md"; fi)
+          # "gh release edit --notes-file" does not interprets hard-wrapping as line breaks, so we need to remove all hard-wrapping from the markdown file.
+          formatted_notes_file=formatted-notes.md
+          sudo apt-get update
+          sudo apt-get install -y pandoc
+          pandoc ${notes_file} -f markdown -t markdown --wrap=none -o ${formatted_notes_file}
           gh release edit \
             "${{ needs.get-tag.outputs.tag }}" \
             --repo "${{ github.repository }}" \
-            --notes-file release-notes/$(if [ -f release-notes/${{ needs.get-tag.outputs.tag }}.md ]; then echo "${{ needs.get-tag.outputs.tag }}.md"; else echo "latest.md"; fi)
+            --notes-file ${formatted_notes_file}
 

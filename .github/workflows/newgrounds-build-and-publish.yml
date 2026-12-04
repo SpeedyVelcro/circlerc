@@ -154,7 +154,10 @@ jobs:
           notes_file=$(if [ -f release-notes/${version_without_postfix}.md ]; then echo "release-notes/${version_without_postfix}.md"; else echo "release-notes/latest.md"; fi)
           echo "This release is the Newgrounds build, which would you would typically be playing when you visit the game's page on Newgrounds. There is no reason to download this here. Instead, if you are a Newgrounds user, visit the game's page on Newgrounds. Or, if you are not a Newgrounds user, see the main release: [${version_without_postfix}](https://github.com/${{ github.repository }}/releases/tag/${version_without_postfix})" > release-notes.md
           echo "" >> release-notes.md
-          cat $notes_file >> release-notes.md
+          # "gh release edit --notes-file" does not interprets hard-wrapping as line breaks, so we need to remove all hard-wrapping from the markdown file.
+          sudo apt-get update
+          sudo apt-get install -y pandoc
+          pandoc $notes_file -f markdown -t markdown --wrap=none -o release-notes.md
       - name: Copy Release Notes
         env:
           GH_TOKEN: ${{ github.token }}
