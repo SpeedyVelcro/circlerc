@@ -1,3 +1,4 @@
+class_name _AchievementUI
 extends MarginContainer
 ## UI for displaying a single achievement.
 ##

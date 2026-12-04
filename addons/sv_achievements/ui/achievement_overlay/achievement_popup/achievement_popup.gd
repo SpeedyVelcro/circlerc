@@ -1,3 +1,4 @@
+class_name _AchievementPopup
 extends PanelContainer
 ## Visual popup that informs the player an achievement has been unlocked.
 ##

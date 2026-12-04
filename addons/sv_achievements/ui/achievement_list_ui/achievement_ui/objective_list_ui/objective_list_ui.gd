@@ -1,3 +1,4 @@
+class_name _ObjectiveListUI
 extends VBoxContainer
 ## Objective list UI for SV Achievements.
 ##

@@ -1,3 +1,4 @@
+class_name _ObjectiveUI
 extends HBoxContainer
 ## Achievement Objective UI
 ##

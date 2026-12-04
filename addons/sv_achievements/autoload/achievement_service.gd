@@ -1,3 +1,4 @@
+class_name _AchievementService
 extends Node
 ## Autoloaded service for interacting with achievements in the SV Achievements addon.
 ##

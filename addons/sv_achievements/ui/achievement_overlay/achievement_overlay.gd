@@ -1,3 +1,4 @@
+class_name _AchievementOverlay
 extends MarginContainer
 ## UI scene that automatically displays achievement popups
 ##

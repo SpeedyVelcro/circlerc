@@ -1,3 +1,4 @@
+class_name _AchievementListUI
 extends VBoxContainer
 ## UI for displaying a complete list of achievements.
 ##
