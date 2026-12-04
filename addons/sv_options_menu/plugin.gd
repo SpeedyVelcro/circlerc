@@ -17,7 +17,7 @@ const UI_SCALE_LIMITER_AUTOLOAD_NAME = "UIScaleLimiter"
 const GLYPH_PROVIDER_AUTOLOAD_NAME = "GlyphProvider"
 
 # Override
-func _enter_tree():
+func _enable_plugin() -> void:
 	# Order is consequential as these currently have interdependencies.
 	add_autoload_singleton(OPTIONS_CONFIG_PROVIDER_AUTOLOAD_NAME, "res://addons/sv_options_menu/autoload/options_config_provider.gd")
 	add_autoload_singleton(OPTIONS_PROVIDER_AUTOLOAD_NAME, "res://addons/sv_options_menu/autoload/options_provider.gd")
@@ -33,7 +33,7 @@ func _enter_tree():
 
 
 # Override
-func _exit_tree():
+func _disable_plugin():
 	remove_autoload_singleton(OPTIONS_PROVIDER_AUTOLOAD_NAME)
 	remove_autoload_singleton(OPTIONS_CONFIG_PROVIDER_AUTOLOAD_NAME)
 	remove_autoload_singleton(MANAGED_OPTIONS_SYNCHRONIZER_AUTOLOAD_NAME)

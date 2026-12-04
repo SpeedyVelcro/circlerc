@@ -66,6 +66,23 @@ func _exit_tree() -> void:
 	_cloud_options = null
 
 
+## Returns [code]true[/code] if SV Options is started, and [code]false[/code]
+## otherwise.
+func has_started() -> void:
+	return OptionsLifecycle.has_started()
+
+
+## Returns [code]true[/code] if the tracked option has a value set. This uses
+## the return value of [method GameOptions.has_option].
+func option_exists() -> bool:
+	var options = _cloud_options if cloud else _local_options
+	if options == null:
+		push_error("OptionAccessor cannot check if option exists because options resource is null. Returning false.")
+		return false
+	
+	return options.has_option(option_path)
+
+
 ## Sets the linked option to the given value.
 func set_value(value: Variant) -> void:
 	var options = _cloud_options if cloud else _local_options

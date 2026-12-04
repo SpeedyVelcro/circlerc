@@ -43,7 +43,7 @@ func get_option(key_or_path: String) -> Variant:
 	return get_option_by_keys(keys, key_or_path)
 
 
-## As [member get_option], but provide the path as an array of keys. This is
+## As [method get_option], but provide the path as an array of keys. This is
 ## useful if you have a non-string key somewhere down the hierarchy.
 func get_option_by_keys(keys: Array, log_name := "") -> Variant:
 	log_name = log_name if not log_name.is_empty() else var_to_str(keys)
@@ -58,20 +58,48 @@ func get_option_by_keys(keys: Array, log_name := "") -> Variant:
 		push_warning("Attempted to access option at path %s in GameOptions, but this did not exist in GameOptions or any fallback. Returning default of null." % log_name)
 		return null
 	
-	if current_level is Dictionary and _fallback != null:
+	if current_level is Dictionary:
 		# If the path is partial (i.e. not a leaf value) it needs to be merged with fallback values
 		# so defaults that haven't been overridden aren't missing
 		
-		var fallback_dict = _fallback.get_option_by_keys(keys, log_name) # TODO: suppress errors
-		if fallback_dict is not Dictionary:
-			return current_level # Nothing to merge
-		
-		# Duplicate so we don't pollute the GameOption's underlying dictionary with defaults.
-		var new_dict = current_level.duplicate_deep(DeepDuplicateMode.DEEP_DUPLICATE_ALL)
-		_dictionary_deep_merge(new_dict, fallback_dict)
-		return new_dict
+		if (_fallback != null) and _fallback.has_option_by_keys(keys, log_name):
+			var fallback_dict = _fallback.get_option_by_keys(keys, log_name)
+			
+			if fallback_dict is Dictionary:
+				# Duplicate so we don't pollute the GameOption's underlying dictionary with defaults.
+				var new_dict = current_level.duplicate_deep(DeepDuplicateMode.DEEP_DUPLICATE_ALL)
+				_dictionary_deep_merge(new_dict, fallback_dict)
+				return new_dict
 	
 	return current_level
+
+
+## Returns [code]true[/code] if this GameOptions or a fallback has the given
+## option set.
+##
+## Note that this returns [code]true[/code] even if it is set to null, as it
+## checks that the path exists rather than checking the value returned.
+func has_option(key_or_path: String) -> bool:
+	var keys := path_to_keys(key_or_path)
+	
+	return has_option_by_keys(keys, key_or_path)
+
+
+## As [method has_option], but you can pass in the option path as an [Array]
+## of keys.
+func has_option_by_keys(keys: Array, log_name := "") -> bool:
+	log_name = log_name if not log_name.is_empty() else var_to_str(keys)
+	
+	var current_level: Variant = _options
+	for key in keys:
+		if current_level is Dictionary and current_level.has(key):
+			current_level = current_level[key]
+			continue
+		if _fallback != null:
+			return _fallback.has_option_by_keys(keys, log_name)
+		return false
+	
+	return true
 
 
 ## Returns true if any option has been set on this GameOptions. If nothing has
