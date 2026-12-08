@@ -13,8 +13,14 @@ extends Node
 ## cloud options instead of local options.
 @export var cloud := false
 
-# TODO: Doesn't currently emit when options is swapped out on OptionsProvider
-## Emitted when the linked option is changed.
+var _has_last_checked_value := false
+var _last_checked_value: Variant
+
+## Emitted when the linked option is changed, or a [GameOptions] on [OptionProvider]
+## is switched out such that the option has a new value.
+##
+## Note that this may be emitted on SV Options start if you instantiate OptionAccessor
+## before then, because starting SV Options sets GameOptions on OptionProvider.
 signal option_modified(new_value: Variant)
 
 
@@ -48,9 +54,15 @@ var _cloud_options: GameOptions:
 func _ready() -> void:
 	OptionsProvider.local_options_changed.connect(_on_options_provider_local_options_changed)
 	OptionsProvider.cloud_options_changed.connect(_on_options_provider_cloud_options_changed)
+	OptionsProvider.default_options_changed.connect(_on_options_provider_default_options_changed)
 	
 	_local_options = OptionsProvider.get_local_options()
 	_cloud_options = OptionsProvider.get_cloud_options()
+	
+	var options = _cloud_options if cloud else _local_options
+	if option_exists():
+		_has_last_checked_value = true
+		_last_checked_value = get_value()
 
 
 # Override
@@ -61,6 +73,9 @@ func _exit_tree() -> void:
 	if OptionsProvider.local_options_changed.is_connected(_on_options_provider_cloud_options_changed):
 		OptionsProvider.local_options_changed.disconnect(_on_options_provider_cloud_options_changed)
 	
+	if OptionsProvider.default_options_changed.is_connected(_on_options_provider_default_options_changed):
+		OptionsProvider.default_options_changed.disconnect(_on_options_provider_default_options_changed)
+	
 	# Disconnects signals
 	_local_options = null
 	_cloud_options = null
@@ -68,16 +83,18 @@ func _exit_tree() -> void:
 
 ## Returns [code]true[/code] if SV Options is started, and [code]false[/code]
 ## otherwise.
-func has_started() -> void:
+func has_started() -> bool:
 	return OptionsLifecycle.has_started()
 
 
 ## Returns [code]true[/code] if the tracked option has a value set. This uses
 ## the return value of [method GameOptions.has_option].
+##
+## Will also return [code]false[/code] if there are no [GameOptions] at all
+## because SV Options hasn't fully started yet.
 func option_exists() -> bool:
 	var options = _cloud_options if cloud else _local_options
 	if options == null:
-		push_error("OptionAccessor cannot check if option exists because options resource is null. Returning false.")
 		return false
 	
 	return options.has_option(option_path)
@@ -103,14 +120,40 @@ func get_value() -> Variant:
 	return options.get_option(option_path)
 
 
+func _check_value() -> void:
+	if not _has_last_checked_value:
+		if option_exists():
+			_has_last_checked_value = true
+			_last_checked_value = get_value()
+			option_modified.emit(_last_checked_value)
+		return
+	
+	var new_value = get_value()
+	if new_value != _last_checked_value:
+		_last_checked_value = new_value
+		option_modified.emit(new_value)
+
+
 # Signal connection
 func _on_options_provider_local_options_changed(new_value: GameOptions) -> void:
 	_local_options = new_value
+	
+	_check_value()
 
 
 # Signal connection
 func _on_options_provider_cloud_options_changed(new_value: GameOptions) -> void:
 	_cloud_options = new_value
+	
+	_check_value()
+
+
+# Signal connection
+func _on_options_provider_default_options_changed(_new_value: GameOptions) -> void:
+	# If the option is not set on local or cloud options, then it falls back
+	# to the default option. Meaning local or cloud options may now give a different
+	# value.
+	_check_value()
 
 
 # Signal connection
@@ -121,6 +164,8 @@ func _on_local_options_option_modified(path: String, new_value: Variant) -> void
 	if path != option_path:
 		return
 	
+	_has_last_checked_value = true
+	_last_checked_value = new_value
 	option_modified.emit(new_value)
 
 
@@ -132,4 +177,6 @@ func _on_cloud_options_option_modified(path: String, new_value: Variant) -> void
 	if path != option_path:
 		return
 	
+	_has_last_checked_value = true
+	_last_checked_value = new_value
 	option_modified.emit(new_value)
