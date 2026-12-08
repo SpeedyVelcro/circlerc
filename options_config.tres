@@ -2,8 +2,51 @@
 
 [ext_resource type="Script" uid="uid://bgpntw2sb3xq1" path="res://addons/sv_options_menu/data/editable_bus_config.gd" id="1_y0x8s"]
 [ext_resource type="Script" uid="uid://dgoog2vtad4e0" path="res://addons/sv_options_menu/data/audio_bus_reference/audio_bus_name.gd" id="2_y0x8s"]
+[ext_resource type="Texture2D" uid="uid://4wg23vb51o00" path="res://addons/sv_options_menu/icon/glyph/controller/face_button_down.svg" id="3_gytiw"]
 [ext_resource type="Script" uid="uid://dt7kofv62xt16" path="res://addons/sv_options_menu/data/input_event_locks.gd" id="3_yn0ri"]
 [ext_resource type="Script" uid="uid://dm4oxbx41iy5e" path="res://addons/sv_options_menu/data/options_config.gd" id="4_24d8f"]
+[ext_resource type="Texture2D" uid="uid://bswms2r31y20g" path="res://addons/sv_options_menu/icon/glyph/controller/face_button_right.svg" id="4_gsjq7"]
+[ext_resource type="Texture2D" uid="uid://c7che438wkk33" path="res://addons/sv_options_menu/icon/glyph/controller/back_button.svg" id="5_35uhn"]
+[ext_resource type="Texture2D" uid="uid://b0150vyctjmal" path="res://addons/sv_options_menu/icon/glyph/controller/d_pad_down.svg" id="6_u4ipo"]
+[ext_resource type="Texture2D" uid="uid://b250o08fn1edv" path="res://addons/sv_options_menu/icon/glyph/controller/d_pad_left.svg" id="7_04ggr"]
+[ext_resource type="Texture2D" uid="uid://bgt6xvjtdk34b" path="res://addons/sv_options_menu/icon/glyph/controller/d_pad_right.svg" id="8_2ibgw"]
+[ext_resource type="Texture2D" uid="uid://b2auuaq4hqixu" path="res://addons/sv_options_menu/icon/glyph/controller/d_pad_up.svg" id="9_xn32x"]
+[ext_resource type="Texture2D" uid="uid://bw4bx3cgcn2vw" path="res://addons/sv_options_menu/icon/glyph/controller/home_button.svg" id="10_l1t21"]
+[ext_resource type="Texture2D" uid="uid://dc3dcx7y607hm" path="res://addons/sv_options_menu/icon/glyph/controller/left_bumper.svg" id="11_mt4he"]
+[ext_resource type="Texture2D" uid="uid://c87bntce0lkg0" path="res://addons/sv_options_menu/icon/glyph/controller/left_thumbstick_press.svg" id="12_cnsbj"]
+[ext_resource type="Texture2D" uid="uid://lqthweu1ou4u" path="res://addons/sv_options_menu/icon/glyph/controller/right_bumper.svg" id="13_by7fk"]
+[ext_resource type="Texture2D" uid="uid://b0gyymj7smvod" path="res://addons/sv_options_menu/icon/glyph/controller/right_thumbstick_press.svg" id="14_xk5b1"]
+[ext_resource type="Texture2D" uid="uid://om804ciohjvp" path="res://addons/sv_options_menu/icon/glyph/controller/start_button.svg" id="15_8876u"]
+[ext_resource type="Texture2D" uid="uid://c243n6xfrq4bf" path="res://addons/sv_options_menu/icon/glyph/controller/face_button_left.svg" id="16_l8o5n"]
+[ext_resource type="Texture2D" uid="uid://bgfdd36bincgc" path="res://addons/sv_options_menu/icon/glyph/controller/face_button_up.svg" id="17_okgyf"]
+[ext_resource type="Texture2D" uid="uid://dadb0d4hj0a00" path="res://addons/sv_options_menu/icon/glyph/controller/left_thumbstick_down.svg" id="18_6wluk"]
+[ext_resource type="Texture2D" uid="uid://y8axsprbaien" path="res://addons/sv_options_menu/icon/glyph/controller/left_thumbstick_left.svg" id="19_ycvwe"]
+[ext_resource type="Texture2D" uid="uid://djdv1mqro88co" path="res://addons/sv_options_menu/icon/glyph/controller/left_thumbstick_right.svg" id="20_witsd"]
+[ext_resource type="Texture2D" uid="uid://dt1vry2edhikl" path="res://addons/sv_options_menu/icon/glyph/controller/left_thumbstick_up.svg" id="21_pd3r7"]
+[ext_resource type="Texture2D" uid="uid://48fgvpl68tdf" path="res://addons/sv_options_menu/icon/glyph/controller/left_trigger.svg" id="22_omab6"]
+[ext_resource type="Texture2D" uid="uid://dliduqt7edpk7" path="res://addons/sv_options_menu/icon/glyph/controller/right_thumbstick_down.svg" id="23_r0a6s"]
+[ext_resource type="Texture2D" uid="uid://dejjxtajf31vt" path="res://addons/sv_options_menu/icon/glyph/controller/right_thumbstick_left.svg" id="24_brkuo"]
+[ext_resource type="Texture2D" uid="uid://bp4gfrbpa1uq4" path="res://addons/sv_options_menu/icon/glyph/controller/right_thumbstick_right.svg" id="25_3yggt"]
+[ext_resource type="Texture2D" uid="uid://c7cpm3xg8x0ua" path="res://addons/sv_options_menu/icon/glyph/controller/right_thumbstick_up.svg" id="26_b3nq5"]
+[ext_resource type="Texture2D" uid="uid://cnnay6igibga4" path="res://addons/sv_options_menu/icon/glyph/controller/right_trigger.svg" id="27_nivtr"]
+[ext_resource type="Texture2D" uid="uid://dosjavbaaf78r" path="res://addons/sv_options_menu/icon/glyph/mouse/side_mouse_button_1.svg" id="28_waeqv"]
+[ext_resource type="Texture2D" uid="uid://cxafdn3fgvurb" path="res://addons/sv_options_menu/icon/glyph/mouse/side_mouse_button_2.svg" id="29_vnenm"]
+[ext_resource type="Texture2D" uid="uid://dki6nhts4vna3" path="res://addons/sv_options_menu/icon/glyph/mouse/left_mouse_button.svg" id="30_ue43b"]
+[ext_resource type="Texture2D" uid="uid://bd1p5rr752466" path="res://addons/sv_options_menu/icon/glyph/mouse/middle_mouse_button.svg" id="31_wpwin"]
+[ext_resource type="Texture2D" uid="uid://cvs6wfux12f6m" path="res://addons/sv_options_menu/icon/glyph/mouse/right_mouse_button.svg" id="32_s1mof"]
+[ext_resource type="Texture2D" uid="uid://bcoxaspjix45p" path="res://addons/sv_options_menu/icon/glyph/mouse/scroll_wheel_down.svg" id="33_f01bm"]
+[ext_resource type="Texture2D" uid="uid://bjw28qnhaeewf" path="res://addons/sv_options_menu/icon/glyph/mouse/scroll_wheel_left.svg" id="34_ohfvr"]
+[ext_resource type="Texture2D" uid="uid://dvopoixmkqhbg" path="res://addons/sv_options_menu/icon/glyph/mouse/scroll_wheel_right.svg" id="35_gvfhl"]
+[ext_resource type="Texture2D" uid="uid://gb0cctcj0vmc" path="res://addons/sv_options_menu/icon/glyph/mouse/scroll_wheel_up.svg" id="36_mn0qc"]
+[ext_resource type="Script" uid="uid://d24m0rxnwejj4" path="res://addons/sv_options_menu/data/glyphs/glyph_set.gd" id="37_jwnk3"]
+[ext_resource type="Texture2D" uid="uid://bobmpvo4fq86h" path="res://addons/sv_options_menu/icon/glyph/controller/face_button_a.svg" id="40_1rnfm"]
+[ext_resource type="Texture2D" uid="uid://bhg2jt21i4r1w" path="res://addons/sv_options_menu/icon/glyph/controller/face_button_b.svg" id="41_1rfve"]
+[ext_resource type="Texture2D" uid="uid://dv56v886gmc4e" path="res://addons/sv_options_menu/icon/glyph/controller/face_button_x.svg" id="42_kxcqp"]
+[ext_resource type="Texture2D" uid="uid://cyx1jl5vidiud" path="res://addons/sv_options_menu/icon/glyph/controller/face_button_y.svg" id="43_0omvs"]
+[ext_resource type="Texture2D" uid="uid://dngd6lm1k5245" path="res://addons/sv_options_menu/icon/glyph/controller/face_button_cross.svg" id="44_xxsym"]
+[ext_resource type="Texture2D" uid="uid://bl6m4cka3bi33" path="res://addons/sv_options_menu/icon/glyph/controller/face_button_circle.svg" id="45_gwbj7"]
+[ext_resource type="Texture2D" uid="uid://caxxexjyo7osm" path="res://addons/sv_options_menu/icon/glyph/controller/face_button_square.svg" id="46_330hn"]
+[ext_resource type="Texture2D" uid="uid://b7mkohx5krymu" path="res://addons/sv_options_menu/icon/glyph/controller/face_button_triangle.svg" id="47_5702l"]
 
 [sub_resource type="Resource" id="Resource_y0x8s"]
 script = ExtResource("2_y0x8s")
@@ -37,12 +80,97 @@ reference = SubResource("Resource_aax7n")
 name = "SFX"
 metadata/_custom_type_script = "uid://bgpntw2sb3xq1"
 
+[sub_resource type="Resource" id="Resource_a10rf"]
+script = ExtResource("37_jwnk3")
+joy_button_a_glyph = ExtResource("3_gytiw")
+joy_button_b_glyph = ExtResource("4_gsjq7")
+joy_button_x_glyph = ExtResource("16_l8o5n")
+joy_button_y_glyph = ExtResource("17_okgyf")
+joy_button_back_glyph = ExtResource("5_35uhn")
+joy_button_guide_glyph = ExtResource("10_l1t21")
+joy_button_start_glyph = ExtResource("15_8876u")
+joy_button_left_stick_glyph = ExtResource("12_cnsbj")
+joy_button_right_stick_glyph = ExtResource("14_xk5b1")
+joy_button_left_shoulder_glyph = ExtResource("11_mt4he")
+joy_button_right_shoulder_glyph = ExtResource("13_by7fk")
+joy_button_dpad_up_glyph = ExtResource("9_xn32x")
+joy_button_dpad_down_glyph = ExtResource("6_u4ipo")
+joy_button_dpad_left_glyph = ExtResource("7_04ggr")
+joy_button_dpad_right_glyph = ExtResource("8_2ibgw")
+joy_left_axis_up_glyph = ExtResource("21_pd3r7")
+joy_left_axis_down_glyph = ExtResource("18_6wluk")
+joy_left_axis_left_glyph = ExtResource("19_ycvwe")
+joy_left_axis_right_glyph = ExtResource("20_witsd")
+joy_right_axis_up_glyph = ExtResource("26_b3nq5")
+joy_right_axis_down_glyph = ExtResource("23_r0a6s")
+joy_right_axis_left_glyph = ExtResource("24_brkuo")
+joy_right_axis_right_glyph = ExtResource("25_3yggt")
+joy_left_trigger_glyph = ExtResource("22_omab6")
+joy_right_trigger_glyph = ExtResource("27_nivtr")
+mouse_button_left_glyph = ExtResource("30_ue43b")
+mouse_button_right_glyph = ExtResource("32_s1mof")
+mouse_button_middle_glyph = ExtResource("31_wpwin")
+mouse_wheel_up_glyph = ExtResource("36_mn0qc")
+mouse_wheel_down_glyph = ExtResource("33_f01bm")
+mouse_wheel_left_glyph = ExtResource("34_ohfvr")
+mouse_wheel_right_glyph = ExtResource("35_gvfhl")
+mouse_button_extra1_glyph = ExtResource("28_waeqv")
+mouse_button_extra2_glyph = ExtResource("29_vnenm")
+metadata/_custom_type_script = "uid://d24m0rxnwejj4"
+
+[sub_resource type="Resource" id="Resource_ouy6p"]
+script = ExtResource("37_jwnk3")
+joy_button_a_glyph = ExtResource("40_1rnfm")
+joy_button_b_glyph = ExtResource("41_1rfve")
+joy_button_x_glyph = ExtResource("42_kxcqp")
+joy_button_y_glyph = ExtResource("43_0omvs")
+metadata/_custom_type_script = "uid://d24m0rxnwejj4"
+
+[sub_resource type="Resource" id="Resource_f76x1"]
+script = ExtResource("37_jwnk3")
+joy_button_a_glyph = ExtResource("44_xxsym")
+joy_button_b_glyph = ExtResource("45_gwbj7")
+joy_button_x_glyph = ExtResource("46_330hn")
+joy_button_y_glyph = ExtResource("47_5702l")
+metadata/_custom_type_script = "uid://d24m0rxnwejj4"
+
 [resource]
 script = ExtResource("4_24d8f")
 auto_start = false
 manage_window_mode = true
 manage_screen = true
+manage_vsync = true
 manage_volume = true
 editable_buses = Array[ExtResource("1_y0x8s")]([SubResource("Resource_dcy7j"), SubResource("Resource_3sj0y"), SubResource("Resource_yn0ri")])
 manage_input_map = true
 editable_input_actions = Array[String](["accelerate", "decelerate", "steer_left", "steer_right"])
+generic_glyphs = SubResource("Resource_a10rf")
+unique_glyphs = Dictionary[String, ExtResource("37_jwnk3")]({
+"DualSense Wireless Controller": SubResource("Resource_f76x1"),
+"Microsoft Xbox 360 Controller": SubResource("Resource_ouy6p"),
+"Microsoft Xbox One Controller": SubResource("Resource_ouy6p"),
+"Microsoft Xbox One Elite": SubResource("Resource_ouy6p"),
+"Microsoft Xbox One Elite 2": SubResource("Resource_ouy6p"),
+"Microsoft Xbox Series Controller": SubResource("Resource_ouy6p"),
+"PS1 Controller": SubResource("Resource_f76x1"),
+"PS2 Controller": SubResource("Resource_f76x1"),
+"PS3 Controller": SubResource("Resource_f76x1"),
+"PS4 Controller": SubResource("Resource_f76x1"),
+"PS5 Access Controller": SubResource("Resource_f76x1"),
+"PS5 Controller": SubResource("Resource_f76x1"),
+"PSX": SubResource("Resource_f76x1"),
+"Sony DualShock 2": SubResource("Resource_f76x1"),
+"Sony DualShock 3": SubResource("Resource_f76x1"),
+"Sony DualShock 4": SubResource("Resource_f76x1"),
+"Sony DualShock 4 V2": SubResource("Resource_f76x1"),
+"Sony PlayStation Classic Controller": SubResource("Resource_f76x1"),
+"Sony PlayStation Controller": SubResource("Resource_f76x1"),
+"Xbox 360 Controller": SubResource("Resource_ouy6p"),
+"Xbox Controller": SubResource("Resource_ouy6p"),
+"Xbox Elite Controller": SubResource("Resource_ouy6p"),
+"Xbox Elite Controller Series 2": SubResource("Resource_ouy6p"),
+"Xbox One Controller": SubResource("Resource_ouy6p"),
+"Xbox One Elite 2 Controller": SubResource("Resource_ouy6p"),
+"Xbox One Elite Series 2": SubResource("Resource_ouy6p"),
+"Xbox Series Controller": SubResource("Resource_ouy6p")
+})
