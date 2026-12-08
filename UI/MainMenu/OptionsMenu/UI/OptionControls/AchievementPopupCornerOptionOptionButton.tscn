@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://caaimjhbqwdn"]
+
+[ext_resource type="Script" uid="uid://bqswoo7o0u15y" path="res://ui/menus/options_menu/option_controls/achievement_popup_corner_option_option_button.gd" id="1_u3edf"]
+
+[node name="AchievementPopupCornerOptionOptionButton" type="OptionButton" unique_id=783301157]
+script = ExtResource("1_u3edf")
+value_store = 0
+metadata/_custom_type_script = "uid://bqswoo7o0u15y"
+metadata/_edit_pinned_properties_ = [&"value_store"]

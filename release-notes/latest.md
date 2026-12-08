@@ -1,3 +1,11 @@
+### UI
+- Added setting to hide achievement popups to options menu.
+- Added setting to control which corner of the screen achievement popups show
+  up in.
+
+### Fixes
+- Achievement popup animations no longer pause while pause menu is opened.
+
 ### Technicals
 - Updated SV About Menu to v1.1.0
 - Updated SV Options Menu to v0.5.0

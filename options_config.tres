@@ -136,6 +136,10 @@ metadata/_custom_type_script = "uid://d24m0rxnwejj4"
 
 [resource]
 script = ExtResource("4_24d8f")
+custom_default_options = Dictionary[String, Variant]({
+"ui/achievements/popup_corner": 3,
+"ui/achievements/show_popup": true
+})
 auto_start = false
 manage_window_mode = true
 manage_screen = true

@@ -37,6 +37,16 @@ border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rgskd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_megyo"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gk03p"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ooua1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ujk5d"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5jmdn"]
 bg_color = Color(0, 0, 0, 0.298039)
 border_width_left = 2
@@ -214,6 +224,11 @@ Button/styles/focus = null
 Button/styles/hover = SubResource("2")
 Button/styles/normal = SubResource("3")
 Button/styles/pressed = SubResource("4")
+CheckButton/styles/disabled = SubResource("StyleBoxEmpty_rgskd")
+CheckButton/styles/hover = SubResource("StyleBoxEmpty_megyo")
+CheckButton/styles/hover_pressed = SubResource("StyleBoxEmpty_gk03p")
+CheckButton/styles/normal = SubResource("StyleBoxEmpty_ooua1")
+CheckButton/styles/pressed = SubResource("StyleBoxEmpty_ujk5d")
 FoldableContainer/styles/panel = SubResource("StyleBoxFlat_5jmdn")
 FoldableContainer/styles/title_collapsed_hover_panel = SubResource("StyleBoxFlat_44p5x")
 FoldableContainer/styles/title_collapsed_panel = SubResource("StyleBoxFlat_6slx4")

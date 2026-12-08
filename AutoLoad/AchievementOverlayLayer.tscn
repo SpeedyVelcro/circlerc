@@ -1,15 +1,32 @@
 [gd_scene format=3 uid="uid://ccgob6hba25km"]
 
 [ext_resource type="PackedScene" uid="uid://cnf4r72kds3xj" path="res://addons/sv_achievements/ui/achievement_overlay/achievement_overlay.tscn" id="1_7fu15"]
+[ext_resource type="Script" uid="uid://dsq0ldqs23pou" path="res://AutoLoad/achievement_overlay_layer.gd" id="1_qyvbe"]
 [ext_resource type="StyleBox" uid="uid://c0xjso4drxk63" path="res://UI/Styles/AchievementIconBorder.tres" id="2_hf1uo"]
 [ext_resource type="Theme" uid="uid://hdo6d6hesu2r" path="res://UI/Styles/MenuTheme.tres" id="2_isn18"]
 [ext_resource type="Texture2D" uid="uid://d20tt23fgbbir" path="res://Art/CircleRC/Achievement/Player.png" id="3_isn18"]
+[ext_resource type="Script" uid="uid://cofd6ulk2f0gd" path="res://addons/sv_options_menu/helper/option_accessor.gd" id="6_pjcc6"]
 
-[node name="AchievementOverlayLayer" type="CanvasLayer" unique_id=1982467569]
+[node name="AchievementOverlayLayer" type="CanvasLayer" unique_id=1982467569 node_paths=PackedStringArray("achievement_overlay", "show_popup_option_accessor", "popup_corner_option_accessor")]
+process_mode = 3
 layer = 1000
+script = ExtResource("1_qyvbe")
+achievement_overlay = NodePath("AchievementOverlay")
+show_popup_option_accessor = NodePath("ShowPopupOptionAccessor")
+popup_corner_option_accessor = NodePath("PopupCornerOptionAccessor")
 
 [node name="AchievementOverlay" parent="." unique_id=1634175387 instance=ExtResource("1_7fu15")]
 theme = ExtResource("2_isn18")
 display_time_sec = 6.0
 icon_border_stylebox_override = ExtResource("2_hf1uo")
 default_achievement_icon = ExtResource("3_isn18")
+
+[node name="ShowPopupOptionAccessor" type="Node" parent="." unique_id=262677153]
+script = ExtResource("6_pjcc6")
+option_path = "ui/achievements/show_popup"
+metadata/_custom_type_script = "uid://cofd6ulk2f0gd"
+
+[node name="PopupCornerOptionAccessor" type="Node" parent="." unique_id=197621214]
+script = ExtResource("6_pjcc6")
+option_path = "ui/achievements/popup_corner"
+metadata/_custom_type_script = "uid://cofd6ulk2f0gd"
