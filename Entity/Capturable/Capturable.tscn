@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=2]
+[gd_scene format=3 uid="uid://ckgykx7dhqd5s"]
 
-[ext_resource path="res://Entity/Capturable/Capturable.gd" type="Script" id=1]
+[ext_resource type="Script" uid="uid://dk4ra2884v78i" path="res://Entity/Capturable/Capturable.gd" id="1"]
 
-[node name="Capturable" type="Area2D"]
-monitoring = false
+[node name="Capturable" type="Area2D" unique_id=1059731210]
 collision_layer = 4
-script = ExtResource( 1 )
+monitoring = false
+script = ExtResource("1")

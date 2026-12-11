@@ -1,27 +1,28 @@
-[gd_scene load_steps=4 format=2]
+[gd_scene format=3 uid="uid://d3w6di2n433y5"]
 
-[ext_resource path="res://Entity/Enemy/Enemy.tscn" type="PackedScene" id=1]
-[ext_resource path="res://Entity/Player/Player.tscn" type="PackedScene" id=2]
+[ext_resource type="PackedScene" uid="uid://dfjn3gxdo67yw" path="res://Entity/Enemy/Enemy.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://bowma5bbto5lg" path="res://Entity/Player/Player.tscn" id="2"]
 
-[sub_resource type="Curve2D" id=1]
+[sub_resource type="Curve2D" id="1"]
 _data = {
-"points": PackedVector2Array( 76.4508, 4.20404, -76.4508, -4.20404, 720.163, 366.274, 98.2878, -93.3381, -98.2878, 93.3381, 623.574, 485.413, -93, -34, 93, 34, 673, 653, -123, 50, 123, -50, 987.471, 668.551, 64, 61, -64, -61, 1025.53, 446.169, 0, 0, 0, 0, 721.845, 367.115 )
+"points": PackedVector2Array(76.4508, 4.20404, -76.4508, -4.20404, 720.163, 366.274, 98.2878, -93.3381, -98.2878, 93.3381, 623.574, 485.413, -93, -34, 93, 34, 673, 653, -123, 50, 123, -50, 987.471, 668.551, 64, 61, -64, -61, 1025.53, 446.169, 0, 0, 0, 0, 721.845, 367.115)
 }
+point_count = 6
 
-[node name="EnemyTest" type="Node2D"]
+[node name="EnemyTest" type="Node2D" unique_id=1319689020]
 
-[node name="Path2D" type="Path2D" parent="."]
-position = Vector2( 1, -1 )
-curve = SubResource( 1 )
+[node name="Path2D" type="Path2D" parent="." unique_id=1893059993]
+position = Vector2(1, -1)
+curve = SubResource("1")
 
-[node name="Enemy" parent="Path2D" instance=ExtResource( 1 )]
-position = Vector2( 847, 383 )
+[node name="Enemy" parent="Path2D" unique_id=875250758 instance=ExtResource("1")]
+position = Vector2(847, 383)
 
-[node name="Enemy2" parent="Path2D" instance=ExtResource( 1 )]
-position = Vector2( 1022, 651 )
+[node name="Enemy2" parent="Path2D" unique_id=1280054748 instance=ExtResource("1")]
+position = Vector2(1022, 651)
 
-[node name="Enemy3" parent="Path2D" instance=ExtResource( 1 )]
-position = Vector2( 673, 653 )
+[node name="Enemy3" parent="Path2D" unique_id=208438005 instance=ExtResource("1")]
+position = Vector2(673, 653)
 
-[node name="Player" parent="." instance=ExtResource( 2 )]
-position = Vector2( 789, 687 )
+[node name="Player" parent="." unique_id=2110589768 instance=ExtResource("2")]
+position = Vector2(789, 687)

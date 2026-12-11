@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cguopvjiu7yxt"]
 
 [ext_resource type="PackedScene" uid="uid://g1ootw016pxe" path="res://Level/Level.tscn" id="1"]
-[ext_resource type="PackedScene" path="res://Entity/Finish/Finish.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://dqbufdi5d0mao" path="res://Entity/Finish/Finish.tscn" id="2"]
 
 [node name="Level" unique_id=191085624 instance=ExtResource("1")]
 

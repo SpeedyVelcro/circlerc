@@ -1,13 +1,10 @@
-[gd_scene load_steps=2 format=2]
+[gd_scene format=3 uid="uid://cyr8huxfnry7e"]
 
-[ext_resource path="res://UI/Styles/MenuTheme.tres" type="Theme" id=1]
+[ext_resource type="Theme" uid="uid://hdo6d6hesu2r" path="res://UI/Styles/MenuTheme.tres" id="1"]
 
-[node name="ButtonMainMenu" type="Button"]
+[node name="ButtonMainMenu" type="Button" unique_id=175113732]
 offset_left = 0.471939
 offset_right = 67.4719
 offset_bottom = 22.0
-theme = ExtResource( 1 )
+theme = ExtResource("1")
 text = "Click me!"
-__meta__ = {
-"_edit_use_anchors_": false
-}

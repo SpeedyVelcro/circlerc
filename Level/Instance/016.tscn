@@ -1,18 +1,17 @@
 [gd_scene format=3 uid="uid://c6o2nxh6nnren"]
 
 [ext_resource type="PackedScene" uid="uid://g1ootw016pxe" path="res://Level/Level.tscn" id="1_ok33y"]
-[ext_resource type="PackedScene" path="res://Entity/Obstacle/Pencil/PencilBlue.tscn" id="2_u2x6h"]
-[ext_resource type="PackedScene" path="res://Entity/Obstacle/Pencil/PencilGreen.tscn" id="3_g2k8b"]
-[ext_resource type="PackedScene" path="res://Entity/Obstacle/Pencil/PencilRed.tscn" id="4_jgang"]
+[ext_resource type="PackedScene" uid="uid://dj3ii60yb3pfy" path="res://Entity/Obstacle/Pencil/PencilBlue.tscn" id="2_u2x6h"]
+[ext_resource type="PackedScene" uid="uid://dkpcaf6apv5ps" path="res://Entity/Obstacle/Pencil/PencilGreen.tscn" id="3_g2k8b"]
+[ext_resource type="PackedScene" uid="uid://che046a1ewli7" path="res://Entity/Obstacle/Pencil/PencilRed.tscn" id="4_jgang"]
 [ext_resource type="PackedScene" uid="uid://ds40ftxs5wjtq" path="res://Entity/Obstacle/Sharpener/Sharpener.tscn" id="5_16lkb"]
 [ext_resource type="PackedScene" uid="uid://py2svobekop2" path="res://Entity/Obstacle/Dice/DiceFive.tscn" id="6_7bt82"]
 [ext_resource type="PackedScene" uid="uid://bxjhd0nr6rea0" path="res://Entity/Obstacle/Dice/DiceTwo.tscn" id="7_liq3w"]
-[ext_resource type="PackedScene" path="res://Entity/Pip/Pip.tscn" id="8_l1erg"]
-[ext_resource type="PackedScene" path="res://Entity/Finish/Finish.tscn" id="9_nqrpi"]
+[ext_resource type="PackedScene" uid="uid://beeklp3xr2rrd" path="res://Entity/Pip/Pip.tscn" id="8_l1erg"]
+[ext_resource type="PackedScene" uid="uid://dqbufdi5d0mao" path="res://Entity/Finish/Finish.tscn" id="9_nqrpi"]
 [ext_resource type="PackedScene" uid="uid://panyysscctnt" path="res://Entity/Obstacle/MemoryStick/MemoryStickBlue.tscn" id="10_g2k8b"]
 
 [node name="Level" unique_id=636156732 instance=ExtResource("1_ok33y")]
-current_level = 16
 
 [node name="Player" parent="World" parent_id_path=PackedInt32Array(1028984410) index="1" unique_id=910774058]
 position = Vector2(94.000015, 558)

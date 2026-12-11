@@ -1,13 +1,12 @@
-[gd_scene load_steps=2 format=2]
+[gd_scene format=3 uid="uid://dj3ii60yb3pfy"]
 
-[ext_resource path="res://Art/CircleRC/Obstacle/Pencil/PencilBlue.png" type="Texture2D" id=1]
+[ext_resource type="Texture2D" uid="uid://dk1vvp84qbji8" path="res://Art/CircleRC/Obstacle/Pencil/PencilBlue.png" id="1"]
 
-
-[node name="PencilBlue" type="StaticBody2D"]
+[node name="PencilBlue" type="StaticBody2D" unique_id=2054004676]
 z_index = 60
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource( 1 )
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1550960831]
+texture = ExtResource("1")
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
-polygon = PackedVector2Array( -125, 14, 81, 14, 103, 7, 103, -7, 81, -14, -125, -14 )
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=157561816]
+polygon = PackedVector2Array(-125, 14, 81, 14, 103, 7, 103, -7, 81, -14, -125, -14)

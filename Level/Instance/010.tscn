@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bp7kdvp1o4qgt"]
 
 [ext_resource type="PackedScene" uid="uid://g1ootw016pxe" path="res://Level/Level.tscn" id="1"]
-[ext_resource type="PackedScene" path="res://Entity/Pip/Pip.tscn" id="2"]
-[ext_resource type="PackedScene" path="res://Entity/Finish/Finish.tscn" id="3"]
-[ext_resource type="PackedScene" path="res://Entity/Obstacle/Casette/Casette.tscn" id="4"]
-[ext_resource type="PackedScene" path="res://Entity/Enemy/Enemy.tscn" id="5"]
+[ext_resource type="PackedScene" uid="uid://beeklp3xr2rrd" path="res://Entity/Pip/Pip.tscn" id="2"]
+[ext_resource type="PackedScene" uid="uid://dqbufdi5d0mao" path="res://Entity/Finish/Finish.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://ca6pk1uu5qgh4" path="res://Entity/Obstacle/Casette/Casette.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://dfjn3gxdo67yw" path="res://Entity/Enemy/Enemy.tscn" id="5"]
 
 [sub_resource type="Curve2D" id="1"]
 _data = {
@@ -13,7 +13,6 @@ _data = {
 point_count = 5
 
 [node name="Level" unique_id=2138351367 instance=ExtResource("1")]
-current_level = 10
 
 [node name="Player" parent="World" parent_id_path=PackedInt32Array(1028984410) index="1" unique_id=910774058]
 position = Vector2(160.238, 122.808)

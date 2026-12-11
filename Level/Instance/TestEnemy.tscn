@@ -1,18 +1,19 @@
-[gd_scene load_steps=4 format=2]
+[gd_scene format=3 uid="uid://ilq321e68nnu"]
 
-[ext_resource path="res://Level/Level.tscn" type="PackedScene" id=1]
-[ext_resource path="res://Entity/Enemy/Enemy.tscn" type="PackedScene" id=2]
+[ext_resource type="PackedScene" uid="uid://g1ootw016pxe" path="res://Level/Level.tscn" id="1"]
+[ext_resource type="PackedScene" uid="uid://dfjn3gxdo67yw" path="res://Entity/Enemy/Enemy.tscn" id="2"]
 
-[sub_resource type="Curve2D" id=1]
+[sub_resource type="Curve2D" id="1"]
 bake_interval = 2.0
 _data = {
-"points": PackedVector2Array( 0, 0, 0, 0, 0.3974, -0.083374, 0.707107, -40.6586, -0.707107, 40.6586, 43.884, 38.8073, 0.353553, -0.353553, -0.353553, 0.353553, -0.663696, 79.1124, 0, 38.1838, 0, -38.1838, -44.5043, 38.1002, 0, 0, 0, 0, 0.3974, -0.083374 )
+"points": PackedVector2Array(0, 0, 0, 0, 0.3974, -0.083374, 0.707107, -40.6586, -0.707107, 40.6586, 43.884, 38.8073, 0.353553, -0.353553, -0.353553, 0.353553, -0.663696, 79.1124, 0, 38.1838, 0, -38.1838, -44.5043, 38.1002, 0, 0, 0, 0, 0.3974, -0.083374)
 }
+point_count = 5
 
-[node name="Level" instance=ExtResource( 1 )]
+[node name="Level" unique_id=1736165891 instance=ExtResource("1")]
 
-[node name="Enemy" parent="World" index="3" instance=ExtResource( 2 )]
-position = Vector2( 805.079, 290.921 )
+[node name="Enemy" parent="World" parent_id_path=PackedInt32Array(1028984410) index="3" unique_id=30924236 instance=ExtResource("2")]
+position = Vector2(805.079, 290.921)
 
-[node name="Path2D" type="Path2D" parent="World/Enemy" index="1"]
-curve = SubResource( 1 )
+[node name="Path2D" type="Path2D" parent="World/Enemy" index="1" unique_id=263817381]
+curve = SubResource("1")

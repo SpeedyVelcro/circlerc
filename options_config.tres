@@ -118,20 +118,20 @@ mouse_button_extra1_glyph = ExtResource("28_waeqv")
 mouse_button_extra2_glyph = ExtResource("29_vnenm")
 metadata/_custom_type_script = "uid://d24m0rxnwejj4"
 
-[sub_resource type="Resource" id="Resource_ouy6p"]
-script = ExtResource("37_jwnk3")
-joy_button_a_glyph = ExtResource("40_1rnfm")
-joy_button_b_glyph = ExtResource("41_1rfve")
-joy_button_x_glyph = ExtResource("42_kxcqp")
-joy_button_y_glyph = ExtResource("43_0omvs")
-metadata/_custom_type_script = "uid://d24m0rxnwejj4"
-
 [sub_resource type="Resource" id="Resource_f76x1"]
 script = ExtResource("37_jwnk3")
 joy_button_a_glyph = ExtResource("44_xxsym")
 joy_button_b_glyph = ExtResource("45_gwbj7")
 joy_button_x_glyph = ExtResource("46_330hn")
 joy_button_y_glyph = ExtResource("47_5702l")
+metadata/_custom_type_script = "uid://d24m0rxnwejj4"
+
+[sub_resource type="Resource" id="Resource_ouy6p"]
+script = ExtResource("37_jwnk3")
+joy_button_a_glyph = ExtResource("40_1rnfm")
+joy_button_b_glyph = ExtResource("41_1rfve")
+joy_button_x_glyph = ExtResource("42_kxcqp")
+joy_button_y_glyph = ExtResource("43_0omvs")
 metadata/_custom_type_script = "uid://d24m0rxnwejj4"
 
 [resource]

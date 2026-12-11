@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://75g4tg7m5oib"]
+[gd_scene format=3 uid="uid://75g4tg7m5oib"]
 
 [ext_resource type="FontFile" uid="uid://ds22a1xbmuftb" path="res://addons/gamejolt/example/font.ttf" id="1"]
 [ext_resource type="Texture2D" uid="uid://deo8e6fcsrtyu" path="res://addons/gamejolt/example/logo.png" id="2"]
@@ -6,6 +6,15 @@
 
 [sub_resource type="FontFile" id="7"]
 fallbacks = Array[Font]([ExtResource("1")])
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
 cache/0/16/0/ascent = 0.0
 cache/0/16/0/descent = 0.0
 cache/0/16/0/underline_position = 0.0
@@ -70,7 +79,7 @@ colors = PackedColorArray(0.0915766, 0.195312, 0.0205994, 1, 0.455641, 0.59375, 
 gradient = SubResource("4")
 fill_to = Vector2(0, 1)
 
-[node name="Example" type="Control"]
+[node name="Example" type="Control" unique_id=742997111]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -80,17 +89,17 @@ grow_vertical = 2
 theme = SubResource("3")
 script = ExtResource("3")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1160762280]
 layer = -1
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer"]
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1459428076]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 texture = SubResource("8")
 expand_mode = 1
 
-[node name="ButtonOutput" type="Button" parent="."]
+[node name="ButtonOutput" type="Button" parent="." unique_id=2025631255]
 layout_mode = 0
 anchor_left = 0.75
 anchor_top = 0.02
@@ -98,19 +107,19 @@ anchor_right = 0.99
 anchor_bottom = 0.02
 text = "Show Output"
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=837634432]
 layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=887690430]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_filter = 2
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer"]
+[node name="TextureRect" type="TextureRect" parent="MarginContainer/VBoxContainer" unique_id=33679502]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -120,24 +129,24 @@ texture = ExtResource("2")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=293235223]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_filter = 2
 
-[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1262615898]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 size_flags_stretch_ratio = 2.0
 
-[node name="ContainerInputs" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer"]
+[node name="ContainerInputs" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer/ScrollContainer" unique_id=790911109]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="TextEditOutput" type="TextEdit" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="TextEditOutput" type="TextEdit" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1860728503]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3

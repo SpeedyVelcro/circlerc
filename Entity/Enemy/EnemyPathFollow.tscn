@@ -1,13 +1,11 @@
-[gd_scene load_steps=2 format=2]
+[gd_scene format=3 uid="uid://bq5gnogl1d7kv"]
 
-[ext_resource path="res://Entity/Enemy/EnemyPathFollow.gd" type="Script" id=1]
+[ext_resource type="Script" uid="uid://cgvdi6q58udlx" path="res://Entity/Enemy/EnemyPathFollow.gd" id="1"]
 
-[node name="EnemyPathFollow" type="PathFollow2D" groups=[
-"enemy_path_follow",
-]]
-script = ExtResource( 1 )
+[node name="EnemyPathFollow" type="PathFollow2D" unique_id=413685705 groups=["enemy_path_follow"]]
+script = ExtResource("1")
 
-[node name="Polygon2D" type="Polygon2D" parent="."]
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=391160211]
 visible = false
-color = Color( 0.0156863, 0.898039, 0.0470588, 1 )
-polygon = PackedVector2Array( 2, 0, 0, 2, -2, 0, 0, -2 )
+color = Color(0.0156863, 0.898039, 0.0470588, 1)
+polygon = PackedVector2Array(2, 0, 0, 2, -2, 0, 0, -2)

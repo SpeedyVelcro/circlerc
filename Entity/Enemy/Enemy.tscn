@@ -1,62 +1,62 @@
-[gd_scene load_steps=5 format=2]
+[gd_scene format=3 uid="uid://dfjn3gxdo67yw"]
 
-[ext_resource path="res://Entity/Enemy/Enemy.gd" type="Script" id=1]
-[ext_resource path="res://Art/CircleRC/Enemy/Enemy.png" type="Texture2D" id=3]
+[ext_resource type="Script" uid="uid://cy4hsrgjnp0jf" path="res://Entity/Enemy/Enemy.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://d4fkenen81ucr" path="res://Art/CircleRC/Enemy/Enemy.png" id="3"]
 
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(31, 20)
 
-[sub_resource type="RectangleShape2D" id=1]
-extents = Vector2( 15.5, 10 )
-
-[sub_resource type="Animation" id=2]
+[sub_resource type="Animation" id="2"]
 resource_name = "crash_back_up"
 length = 2.0
 tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
 tracks/0/path = NodePath(".")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
-tracks/0/imported = false
-tracks/0/enabled = true
 tracks/0/keys = {
-"times": PackedFloat32Array( 0, 0.5, 1.5, 2 ),
-"transitions": PackedFloat32Array( 1, 1, 1, 1 ),
-"values": [ {
-"args": [  ],
-"method": "stop"
+"times": PackedFloat32Array(0, 0.5, 1.5, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"stop"
 }, {
-"args": [  ],
-"method": "reverse"
+"args": [],
+"method": &"reverse"
 }, {
-"args": [  ],
-"method": "stop"
+"args": [],
+"method": &"stop"
 }, {
-"args": [  ],
-"method": "patrol"
-} ]
+"args": [],
+"method": &"patrol"
+}]
 }
 
-[node name="Enemy" type="RigidBody2D" groups=[
-"enemy",
-]]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_g2k7g"]
+_data = {
+&"crash_back_up": SubResource("2")
+}
+
+[node name="Enemy" type="RigidBody2D" unique_id=168963033 groups=["enemy"]]
 collision_layer = 8
 collision_mask = 11
 gravity_scale = 0.0
-max_contacts_reported = 3
 contact_monitor = true
+max_contacts_reported = 3
 linear_damp = 4.827
 angular_damp = 9.683
-script = ExtResource( 1 )
+script = ExtResource("1")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=691279925]
 rotation = 1.5708
-texture = ExtResource( 3 )
+texture = ExtResource("3")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2( -0.5, 0 )
-shape = SubResource( 1 )
-__meta__ = {
-"_editor_description_": ""
-}
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1446969373]
+position = Vector2(-0.5, 0)
+shape = SubResource("1")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-anims/crash_back_up = SubResource( 2 )
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1253133429]
+libraries/ = SubResource("AnimationLibrary_g2k7g")
+
 [connection signal="body_entered" from="." to="." method="_on_Enemy_body_entered"]

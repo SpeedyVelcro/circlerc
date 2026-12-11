@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://b47r14wm3jyiw" path="res://Art/CircleRC/Finish/FinishHoist5.png" id="8"]
 [ext_resource type="Texture2D" uid="uid://crw5770oxn2ul" path="res://Art/CircleRC/Finish/FinishHoist3.png" id="9"]
 [ext_resource type="Texture2D" uid="uid://qbmb77dix8k8" path="res://Art/CircleRC/Finish/FinishWave3.png" id="10"]
-[ext_resource type="PackedScene" path="res://Entity/Capturable/Capturable.tscn" id="11"]
+[ext_resource type="PackedScene" uid="uid://ckgykx7dhqd5s" path="res://Entity/Capturable/Capturable.tscn" id="11"]
 [ext_resource type="Script" uid="uid://cb0nsehw3f1lu" path="res://Entity/Finish/Finish.gd" id="12"]
 
 [sub_resource type="SpriteFrames" id="1"]
