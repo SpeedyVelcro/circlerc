@@ -53,8 +53,11 @@ on:
         type: boolean
         default: true
 env:
-  GODOT_VERSION: "4.7.2"
+  GODOT_VERSION: "4.8"
   GODOT_STREAM: "stable"
+  GODOT_LINUX_X86_64_SHA_256: "df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893"
+  GODOT_LINUX_ARM64_SHA_256: "0d9b5588338eec74d190e0b48f2c5667a67dbfc6571be2ef1372a1363fdda8eb"
+  GODOT_MACOS_ARM64_SHA_256: "dfeed8673bc0795672fd895cec7ec0b0a7fe11185b1bff75cfe9883af6f1868a"
   GAME_SLUG: "circlerc"
 permissions:
   contents: write
@@ -91,7 +94,7 @@ jobs:
         uses: "./.github/actions/install-godot"
         with:
           version: ${{ env.GODOT_VERSION }}-${{ env.GODOT_STREAM }}
-          sha_256: "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4"
+          sha_256: ${{ env.GODOT_LINUX_X86_64_SHA_256 }}
           platform: "linux.x86_64"
       - name: Build Export Templates (Linux x86_64)
         uses: "./.github/actions/build-export-templates"
@@ -176,7 +179,7 @@ jobs:
         uses: "./.github/actions/install-godot"
         with:
           version: ${{ env.GODOT_VERSION }}-${{ env.GODOT_STREAM }}
-          sha_256: "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4"
+          sha_256: ${{ env.GODOT_LINUX_X86_64_SHA_256 }}
           platform: "linux.x86_64"
       - name: Build Export Templates (Windows x86_64)
         uses: "./.github/actions/build-export-templates"
@@ -250,7 +253,7 @@ jobs:
         uses: "./.github/actions/install-godot"
         with:
           version: ${{ env.GODOT_VERSION }}-${{ env.GODOT_STREAM }}
-          sha_256: "5dd0d86405cf7e8adf79fb6377b38ba682a2846cb378ffe5364f38c01ad29b9d"
+          sha_256: ${{ env.GODOT_LINUX_ARM64_SHA_256 }}
           platform: "linux.arm64"
       - name: Build Export Templates (Linux arm64)
         uses: "./.github/actions/build-export-templates"
@@ -304,8 +307,8 @@ jobs:
         uses: "./.github/actions/install-godot"
         with:
           version: ${{ env.GODOT_VERSION }}-${{ env.GODOT_STREAM }}
-          sha_256: "c58a24e31d720be9d62f60cb5627c4e695fb72f21b0cfe1bc9ccaa9a3b3ba63e"
-          platform: "macos.universal"
+          sha_256: ${{ env.GODOT_MACOS_ARM64_SHA_256 }}
+          platform: "macos.arm64"
       - name: Build Export Templates (macOS Universal)
         uses: "./.github/actions/build-export-templates"
         with:
@@ -403,4 +406,3 @@ jobs:
             --repo "${{ github.repository }}" \
             --latest=false \
             --notes-file release-notes.md
-

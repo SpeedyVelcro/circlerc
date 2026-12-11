@@ -53,8 +53,9 @@ on:
         type: boolean
         default: true
 env:
-  GODOT_VERSION: "4.7.2"
+  GODOT_VERSION: "4.8"
   GODOT_STREAM: "stable"
+  GODOT_LINUX_X86_64_SHA_256: "df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893"
   GAME_SLUG: "circlerc"
 permissions:
   contents: write
@@ -92,7 +93,7 @@ jobs:
         uses: "./.github/actions/install-godot"
         with:
           version: ${{ env.GODOT_VERSION }}-${{ env.GODOT_STREAM }}
-          sha_256: "cadd3204e728a35d3f13adb7fd0d7902636b79f6b95c40c265eb73b6c35329e4"
+          sha_256: ${{ env.GODOT_LINUX_X86_64_SHA_256 }}
           platform: "linux.x86_64"
       - name: Build Export Templates (web)
         uses: "./.github/actions/build-export-templates"
@@ -167,4 +168,3 @@ jobs:
             --repo "${{ github.repository }}" \
             --latest=false \
             --notes-file release-notes.md
-
