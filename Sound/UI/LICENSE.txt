@@ -1,0 +1,17 @@
+./ButtonFocus.wav
+"Bicycle Sounds 9.wav"
+By Department64 (http://department64.com/)
+Source: https://freesound.org/s/608032/
+CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+
+./ButtonPress.wav
+"Button click.wav"
+By brnck (https://freesound.org/people/brnck/)
+Source: https://freesound.org/s/257357/
+CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+
+./ButtonPressRejected.wav
+"Little thing"
+By LloydEvans09 (https://freesound.org/people/LloydEvans09/)
+Source: https://freesound.org/s/185828/
+CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)

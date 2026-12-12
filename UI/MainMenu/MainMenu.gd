@@ -13,6 +13,7 @@ extends Control
 @export var background_layer: CanvasLayer
 @export var quit_button: Button
 @export var version_number_label: Label
+@export var quit_timer: Timer
 
 var current_tweens: Array[Tween] = []
 
@@ -92,7 +93,9 @@ func _on_ButtonQuit_pressed():
 	Profile.save_profile()
 	OptionsSaver.save()
 	AchievementService.save_progress()
-	get_tree().quit()
+	# Delay to give click sound time to play
+	quit_timer.timeout.connect(func (): get_tree().quit(), ConnectFlags.CONNECT_ONE_SHOT)
+	quit_timer.start(0.1)
 
 
 # Signal connection

@@ -22,6 +22,7 @@ config/windows_native_icon="res://Art/CircleRC/Godot/icon.ico"
 [audio]
 
 buses/default_bus_layout="uid://dkdsn583m3mgc"
+buses/gui_theme_bus=&"UI"
 
 [autoload]
 

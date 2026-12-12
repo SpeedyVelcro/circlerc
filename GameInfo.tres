@@ -70,9 +70,33 @@ title = "Social Media Icons"
 description = "The social media icons on the main menu are the property and/or trademarks of their respective companies. They are used here in a descriptive capacity for links to profiles or accounts on those platforms."
 metadata/_custom_type_script = "uid://bjgnxatvg3ldr"
 
+[sub_resource type="Resource" id="Resource_c4kle"]
+script = ExtResource("3_ebyvh")
+title = "Bicycle Sounds 9.wav"
+description = "\"Bicycle Sounds 9.wav\" (freesound.org/s/608032)
+By Department64 (department64.com)
+CC BY 4.0 (creativecommons.org/licenses/by/4.0)"
+metadata/_custom_type_script = "uid://bjgnxatvg3ldr"
+
+[sub_resource type="Resource" id="Resource_kt1mt"]
+script = ExtResource("3_ebyvh")
+title = "Button click.wav"
+description = "\"Button click.wav\" (freesound.org/s/257357)
+By brnck (freesound.org/people/brnck)
+CC0 1.0 (creativecommons.org/publicdomain/zero/1.0)"
+metadata/_custom_type_script = "uid://bjgnxatvg3ldr"
+
+[sub_resource type="Resource" id="Resource_0lw2p"]
+script = ExtResource("3_ebyvh")
+title = "Little thing"
+description = "\"Little thing\" (freesound.org/s/185828)
+By LloydEvans09 (freesound.org/people/LloydEvans09)
+CC0 1.0 (creativecommons.org/publicdomain/zero/1.0)"
+metadata/_custom_type_script = "uid://bjgnxatvg3ldr"
+
 [sub_resource type="Resource" id="Resource_lfsme"]
 script = ExtResource("1_qesmc")
-entries = Array[ExtResource("3_kc2ba")]([SubResource("Resource_r1itu"), SubResource("Resource_kc2ba"), SubResource("Resource_dhlam"), SubResource("Resource_ebyvh"), SubResource("Resource_8l8aj"), SubResource("Resource_wrbgn"), SubResource("Resource_4j3j2"), SubResource("Resource_n4y2n")])
+entries = Array[ExtResource("3_kc2ba")]([SubResource("Resource_r1itu"), SubResource("Resource_kc2ba"), SubResource("Resource_dhlam"), SubResource("Resource_ebyvh"), SubResource("Resource_8l8aj"), SubResource("Resource_wrbgn"), SubResource("Resource_4j3j2"), SubResource("Resource_n4y2n"), SubResource("Resource_c4kle"), SubResource("Resource_kt1mt"), SubResource("Resource_0lw2p")])
 metadata/_custom_type_script = "uid://n7jauopw8y1o"
 
 [sub_resource type="Resource" id="Resource_0ssw7"]
@@ -192,6 +216,9 @@ Quistard (https://freesound.org/people/Quistard/)
 soundstack (https://freesound.org/people/soundstack/)
 Breviceps (https://freesound.org/people/Breviceps/)
 Kenney (kenney.nl)
+Department64 (department64.com)
+brnck (freesound.org/people/brnck)
+LloydEvans09 (freesound.org/people/LloydEvans09)
 
 Specific audio assets and their license terms are enumerated in the about menu.
 

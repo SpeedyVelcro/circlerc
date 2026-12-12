@@ -1,5 +1,9 @@
 [gd_resource type="Theme" format=3 uid="uid://hdo6d6hesu2r"]
 
+[ext_resource type="AudioStream" uid="uid://fvpjvxgwrcpk" path="res://Sound/UI/ButtonFocus.wav" id="1_bnpuq"]
+[ext_resource type="AudioStream" uid="uid://d4i6jqionypsp" path="res://Sound/UI/ButtonPressRejected.wav" id="2_5jmdn"]
+[ext_resource type="AudioStream" uid="uid://cxjphr1jrdodu" path="res://Sound/UI/ButtonPress.wav" id="3_ybiem"]
+
 [sub_resource type="StyleBoxFlat" id="1"]
 content_margin_left = 8.0
 content_margin_right = 8.0
@@ -213,6 +217,10 @@ border_width_right = 2
 border_width_bottom = 2
 
 [resource]
+BaseButton/sounds/focus_sound = ExtResource("1_bnpuq")
+BaseButton/sounds/hover_sound = ExtResource("1_bnpuq")
+BaseButton/sounds/pressed_disabled_sound = ExtResource("2_5jmdn")
+BaseButton/sounds/pressed_sound = ExtResource("3_ybiem")
 Button/colors/font_color = Color(0.88, 0.88, 0.88, 1)
 Button/colors/font_color_disabled = Color(0.482353, 0.482353, 0.482353, 1)
 Button/colors/font_color_hover = Color(0.94, 0.94, 0.94, 1)
@@ -234,12 +242,25 @@ FoldableContainer/styles/title_collapsed_hover_panel = SubResource("StyleBoxFlat
 FoldableContainer/styles/title_collapsed_panel = SubResource("StyleBoxFlat_6slx4")
 FoldableContainer/styles/title_hover_panel = SubResource("StyleBoxFlat_uauh5")
 FoldableContainer/styles/title_panel = SubResource("StyleBoxFlat_bnpuq")
+LineEdit/sounds/focus_sound = ExtResource("1_bnpuq")
 LineEdit/styles/normal = SubResource("StyleBoxFlat_q6dpc")
 LineEdit/styles/read_only = SubResource("StyleBoxFlat_esg5o")
 Panel/styles/panel = SubResource("5")
 PanelContainer/styles/panel = SubResource("5")
+PopupMenu/sounds/focus = ExtResource("1_bnpuq")
+PopupMenu/sounds/item_activated_disabled_sound = ExtResource("2_5jmdn")
+PopupMenu/sounds/item_activated_sound = ExtResource("3_ybiem")
+PopupMenu/sounds/item_hovered_sound = ExtResource("1_bnpuq")
 ProgressBar/styles/background = SubResource("StyleBoxFlat_n4y2n")
 ProgressBar/styles/fill = SubResource("StyleBoxFlat_ooua1")
+ScrollBar/sounds/drag_started_sound = ExtResource("1_bnpuq")
+Slider/sounds/drag_started_sound = ExtResource("1_bnpuq")
+Slider/sounds/focus_sound = ExtResource("1_bnpuq")
+TabBar/sounds/drag_started_sound = ExtResource("3_ybiem")
+TabBar/sounds/focus_sound = ExtResource("1_bnpuq")
+TabBar/sounds/hover_sound = ExtResource("1_bnpuq")
+TabBar/sounds/pressed_disabled_sound = ExtResource("2_5jmdn")
+TabBar/sounds/pressed_sound = ExtResource("3_ybiem")
 TabContainer/styles/panel = SubResource("StyleBoxFlat_6yi8v")
 TabContainer/styles/tab_disabled = SubResource("StyleBoxFlat_cdwe3")
 TabContainer/styles/tab_hovered = SubResource("StyleBoxFlat_vwcm5")
@@ -280,6 +301,7 @@ TextEdit/icons/fold = null
 TextEdit/icons/folded = null
 TextEdit/icons/space = null
 TextEdit/icons/tab = null
+TextEdit/sounds/focus_sound = ExtResource("1_bnpuq")
 TextEdit/styles/completion = null
 TextEdit/styles/focus = null
 TextEdit/styles/normal = SubResource("6")

@@ -80,6 +80,17 @@ reference = SubResource("Resource_aax7n")
 name = "SFX"
 metadata/_custom_type_script = "uid://bgpntw2sb3xq1"
 
+[sub_resource type="Resource" id="Resource_a7fm4"]
+script = ExtResource("2_y0x8s")
+bus_name = "UI"
+metadata/_custom_type_script = "uid://dgoog2vtad4e0"
+
+[sub_resource type="Resource" id="Resource_cqqkw"]
+script = ExtResource("1_y0x8s")
+reference = SubResource("Resource_a7fm4")
+name = "UI"
+metadata/_custom_type_script = "uid://bgpntw2sb3xq1"
+
 [sub_resource type="Resource" id="Resource_a10rf"]
 script = ExtResource("37_jwnk3")
 joy_button_a_glyph = ExtResource("3_gytiw")
@@ -145,7 +156,7 @@ manage_window_mode = true
 manage_screen = true
 manage_vsync = true
 manage_volume = true
-editable_buses = Array[ExtResource("1_y0x8s")]([SubResource("Resource_dcy7j"), SubResource("Resource_3sj0y"), SubResource("Resource_yn0ri")])
+editable_buses = Array[ExtResource("1_y0x8s")]([SubResource("Resource_dcy7j"), SubResource("Resource_3sj0y"), SubResource("Resource_yn0ri"), SubResource("Resource_cqqkw")])
 manage_input_map = true
 editable_input_actions = Array[String](["accelerate", "decelerate", "steer_left", "steer_right"])
 generic_glyphs = SubResource("Resource_a10rf")

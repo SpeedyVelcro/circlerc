@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://rjgppe3bqk43" path="res://UI/Integration/GameJoltMenu/GameJoltMenu.tscn" id="11_eoxer"]
 [ext_resource type="PackedScene" uid="uid://dsip72if3djl1" path="res://UI/MainMenu/SocialMenu/SocialMenu.tscn" id="11_srm2j"]
 
-[node name="MainMenu" type="Control" unique_id=785984497 node_paths=PackedStringArray("start_menu_root_control", "options_menu_root_control", "about_menu_root_control", "level_select_menu_root_control", "achievement_menu_root_control", "social_media_root_control", "game_jolt_menu_root_control", "game_jolt_login_button_root_control", "background_layer", "quit_button", "version_number_label")]
+[node name="MainMenu" type="Control" unique_id=785984497 node_paths=PackedStringArray("start_menu_root_control", "options_menu_root_control", "about_menu_root_control", "level_select_menu_root_control", "achievement_menu_root_control", "social_media_root_control", "game_jolt_menu_root_control", "game_jolt_login_button_root_control", "background_layer", "quit_button", "version_number_label", "quit_timer")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -33,6 +33,7 @@ game_jolt_login_button_root_control = NodePath("GameJoltLoginButtonMarginContain
 background_layer = NodePath("Background")
 quit_button = NodePath("CenterContainer/StartMenuPanelContainer/MarginContainer/VBoxContainer/VBoxContainer/GridContainer/ButtonQuit")
 version_number_label = NodePath("CenterContainer/StartMenuPanelContainer/MarginContainer/VBoxContainer/VersionNumberLabel")
+quit_timer = NodePath("QuitTimer")
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=506171900]
 layer = -128
@@ -244,6 +245,9 @@ theme_override_constants/margin_bottom = 12
 [node name="GameJoltLoginButton" type="Button" parent="GameJoltLoginButtonMarginContainer/PanelContainer/MarginContainer" unique_id=2124662386]
 layout_mode = 2
 text = "Game Jolt Login"
+
+[node name="QuitTimer" type="Timer" parent="." unique_id=486921188]
+one_shot = true
 
 [connection signal="pressed" from="CenterContainer/StartMenuPanelContainer/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/ButtonPlay" to="." method="_on_ButtonPlay_pressed"]
 [connection signal="pressed" from="CenterContainer/StartMenuPanelContainer/MarginContainer/VBoxContainer/VBoxContainer/HBoxContainer/ButtonLevelSelect" to="." method="_on_ButtonLevelSelect_pressed"]

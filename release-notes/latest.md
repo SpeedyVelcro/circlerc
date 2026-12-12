@@ -1,10 +1,13 @@
+### Audio
+- Added UI sounds
+
 ### UI
 - Added setting to hide achievement popups to options menu.
 - Added setting to control which corner of the screen achievement popups show
   up in.
 
 ### Fixes
-- Achievement popup animations no longer pause while pause menu is opened.
+- Achievement popup animations no longer pauses while pause menu is opened.
 
 ### Technicals
 - Updated Godot Engine to 4.8
