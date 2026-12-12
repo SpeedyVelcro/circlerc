@@ -168,6 +168,7 @@ horizontal_alignment = 1
 
 [node name="VolumeSettingsUI" parent="MarginContainer/VBoxContainer/TabContainer/Audio/MarginContainer/VBoxContainer" unique_id=1616413023 instance=ExtResource("4_k3ojk")]
 layout_mode = 2
+mute_button_custom_minimum_size = Vector2(36, 36)
 
 [node name="Controls" type="ScrollContainer" parent="MarginContainer/VBoxContainer/TabContainer" unique_id=982519804]
 visible = false
@@ -193,6 +194,7 @@ horizontal_alignment = 1
 
 [node name="InputMapSettingsUI" parent="MarginContainer/VBoxContainer/TabContainer/Controls/MarginContainer/VBoxContainer" unique_id=1515047317 instance=ExtResource("5_jk2qe")]
 layout_mode = 2
+icon_button_custom_minimum_size = Vector2(40, 40)
 
 [node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1885370093]
 layout_mode = 2

@@ -5,6 +5,7 @@
 - Added setting to hide achievement popups to options menu.
 - Added setting to control which corner of the screen achievement popups show
   up in.
+- Increased some button sizes in options menu.
 
 ### Fixes
 - Achievement popup animations no longer pauses while pause menu is opened.
