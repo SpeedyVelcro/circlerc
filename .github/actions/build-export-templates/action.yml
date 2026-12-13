@@ -289,12 +289,12 @@ runs:
             echo "Generate bundle check: ${generate_bundle}"
             echo "Compiling export template..."
             scons \
-              platform=${{ inputs.platform }}
-              $( [[ -n "${arch}" ]] && printf %s "arch=${arch}" || true )
-              target=template_${target}
-              $( [ "${{ inputs.platform }}" == "windows" ] && [ "${{ inputs.arch }}" == "arm64" ] && printf %s "use_mingw=yes use_llvm=yes mingw_prefix=\"${{ steps.linux-to-windows-arm64-dependencies.outputs.mingw-llvm-directory }}\"" || true )
-              $( [ "${{ inputs.platform }}" == "web" ] && [ "${{ inputs.threads }}" == 'false' ] && printf %s "threads=no" || true )
-              production=yes
+              platform=${{ inputs.platform }} \
+              $( [[ -n "${arch}" ]] && printf %s "arch=${arch}" || true ) \
+              target=template_${target} \
+              $( [ "${{ inputs.platform }}" == "windows" ] && [ "${{ inputs.arch }}" == "arm64" ] && printf %s "use_mingw=yes use_llvm=yes mingw_prefix=\"${{ steps.linux-to-windows-arm64-dependencies.outputs.mingw-llvm-directory }}\"" || true ) \
+              $( [ "${{ inputs.platform }}" == "web" ] && [ "${{ inputs.threads }}" == 'false' ] && printf %s "threads=no" || true ) \
+              production=yes \
               $( [ "${generate_bundle}" == "true" ] && printf %s "generate_bundle=yes" || true )
             echo "Export template compiled!"
           done
