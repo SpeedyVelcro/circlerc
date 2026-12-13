@@ -110,7 +110,7 @@ runs:
         pipx ensurepath
         pipx install scons
         # zstandard is required for Python versions under 3.14 (see: https://docs.godotengine.org/en/stable/engine_details/development/compiling/compiling_for_linuxbsd.html#requirements)
-        pip install --user zstandard
+        pipx inject scons zstandard
         # AccessKit
         python misc/scripts/install_accesskit.py
     - name: Configure Dependencies (Linux -> Linux x86_32)
@@ -141,7 +141,7 @@ runs:
         pipx ensurepath
         pipx install scons
         # zstandard is required for Python versions under 3.14 (see: https://docs.godotengine.org/en/stable/engine_details/development/compiling/compiling_for_linuxbsd.html#requirements)
-        pip install --user zstandard
+        pipx inject scons zstandard
         # AccessKit
         python misc/scripts/install_accesskit.py
     - name: Install Dependencies (Linux -> Windows x86_64)
@@ -160,7 +160,7 @@ runs:
         pipx ensurepath
         pipx install scons
         # zstandard is required for Python versions under 3.14 (see: https://docs.godotengine.org/en/stable/engine_details/development/compiling/compiling_for_linuxbsd.html#requirements)
-        pip install --user zstandard
+        pipx inject scons zstandard
         # AccessKit
         python misc/scripts/install_accesskit.py
         # Windows stuff
@@ -181,7 +181,7 @@ runs:
         pipx ensurepath
         pipx install scons
         # zstandard is required for Python versions under 3.14 (see: https://docs.godotengine.org/en/stable/engine_details/development/compiling/compiling_for_linuxbsd.html#requirements)
-        pip install --user zstandard
+        pipx inject scons zstandard
         # AccessKit
         python misc/scripts/install_accesskit.py
         # Windows stuff
@@ -199,7 +199,7 @@ runs:
         pipx ensurepath
         pipx install scons
         # zstandard is required for Python versions under 3.14 (see: https://docs.godotengine.org/en/stable/engine_details/development/compiling/compiling_for_linuxbsd.html#requirements)
-        pip install --user zstandard
+        pipx inject scons zstandard
         # AccessKit
         python misc/scripts/install_accesskit.py
         # ANGLE (improved compatibility renderer on outdated OpenGL drivers and ARM)
@@ -220,7 +220,7 @@ runs:
       run: |
         brew install scons
         # zstandard is required for Python versions under 3.14 (see: https://docs.godotengine.org/en/stable/engine_details/development/compiling/compiling_for_linuxbsd.html#requirements)
-        pip install --user zstandard
+        pipx inject scons zstandard
         ./misc/scripts/install_vulkan_sdk_macos.sh
         # Not sure why but on mac we need to cd to the folder before running these or it errors
         (cd misc/scripts && python install_accesskit.py)
@@ -236,8 +236,7 @@ runs:
         pipx ensurepath
         pipx install scons
         # zstandard is required for Python versions under 3.14 (see: https://docs.godotengine.org/en/stable/engine_details/development/compiling/compiling_for_linuxbsd.html#requirements)
-        pip install --user zstandard
-        # AccessKit
+        pipx inject scons zstandard
     - name: Set Up Emscripten Dependency (Linux -> Web)
       uses: emscripten-core/setup-emsdk@v16
       if: ${{ steps.cache-export-templates-restore.outputs.cache-hit != 'true' && runner.os == 'Linux' && inputs.platform == 'web' }}
