@@ -1,29 +1,3 @@
-# Authored by Speedyvelcro, 2026
-#
-# This is free and unencumbered software released into the public domain.
-#
-# Anyone is free to copy, modify, publish, use, compile, sell, or
-# distribute this software, either in source code form or as a compiled
-# binary, for any purpose, commercial or non-commercial, and by any
-# means.
-#
-# In jurisdictions that recognize copyright laws, the author or authors
-# of this software dedicate any and all copyright interest in the
-# software to the public domain. We make this dedication for the benefit
-# of the public at large and to the detriment of our heirs and
-# successors. We intend this dedication to be an overt act of
-# relinquishment in perpetuity of all present and future rights to this
-# software under copyright law.
-#
-# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-# EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-# MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-# IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
-# OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
-# ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
-# OTHER DEALINGS IN THE SOFTWARE.
-#
-# For more information, please refer to <https://unlicense.org/>
 name: Build Export Templates
 description: Builds custom export templates for Godot for a particular platform and architecture. Should be run on macOS when building macOS export templates, and on Linux for all other platforms. Per the docs, when compiling Linux binaries you should run this action on a runner using the oldest supported Ubuntu version (currently 22.04 for non-pro users) and no higher (see https://docs.godotengine.org/en/stable/engine_details/development/compiling/compiling_for_linuxbsd.html#building-export-templates).
 inputs:
@@ -135,6 +109,9 @@ runs:
         # ubuntu's scons is not new enough, so install through pip instead.
         pipx ensurepath
         pipx install scons
+        # zstandard is required for Python versions under 3.14 (see: https://docs.godotengine.org/en/stable/engine_details/development/compiling/compiling_for_linuxbsd.html#requirements)
+        pip install --user zstandard
+        # AccessKit
         python misc/scripts/install_accesskit.py
     - name: Configure Dependencies (Linux -> Linux x86_32)
       if: ${{ steps.cache-export-templates-restore.outputs.cache-hit != 'true' && runner.os == 'Linux' && inputs.platform == 'linuxbsd' && inputs.arch == 'x86_32' }}
@@ -163,6 +140,9 @@ runs:
         # ubuntu's scons is not new enough, so install through pip instead.
         pipx ensurepath
         pipx install scons
+        # zstandard is required for Python versions under 3.14 (see: https://docs.godotengine.org/en/stable/engine_details/development/compiling/compiling_for_linuxbsd.html#requirements)
+        pip install --user zstandard
+        # AccessKit
         python misc/scripts/install_accesskit.py
     - name: Install Dependencies (Linux -> Windows x86_64)
       if: ${{ steps.cache-export-templates-restore.outputs.cache-hit != 'true' && runner.os == 'Linux' && inputs.platform == 'windows' && inputs.arch == 'x86_64' }}
@@ -179,8 +159,11 @@ runs:
         # ubuntu's scons is not new enough, so install through pip instead.
         pipx ensurepath
         pipx install scons
+        # zstandard is required for Python versions under 3.14 (see: https://docs.godotengine.org/en/stable/engine_details/development/compiling/compiling_for_linuxbsd.html#requirements)
+        pip install --user zstandard
+        # AccessKit
         python misc/scripts/install_accesskit.py
-        python misc/scripts/install_winrt.py
+        # Windows stuff
         python misc/scripts/install_d3d12_sdk_windows.py
     - name: Install Dependencies (Linux -> Windows x86_32)
       if: ${{ steps.cache-export-templates-restore.outputs.cache-hit != 'true' && runner.os == 'Linux' && inputs.platform == 'windows' && inputs.arch == 'x86_32' }}
@@ -197,8 +180,11 @@ runs:
         # ubuntu's scons is not new enough, so install through pip instead.
         pipx ensurepath
         pipx install scons
+        # zstandard is required for Python versions under 3.14 (see: https://docs.godotengine.org/en/stable/engine_details/development/compiling/compiling_for_linuxbsd.html#requirements)
+        pip install --user zstandard
+        # AccessKit
         python misc/scripts/install_accesskit.py
-        python misc/scripts/install_winrt.py
+        # Windows stuff
         python misc/scripts/install_d3d12_sdk_windows.py
     - name: Install Dependencies (Linux -> Windows arm64)
       id: linux-to-windows-arm64-dependencies
@@ -212,8 +198,13 @@ runs:
         # ubuntu's scons is not new enough, so install through pip instead.
         pipx ensurepath
         pipx install scons
+        # zstandard is required for Python versions under 3.14 (see: https://docs.godotengine.org/en/stable/engine_details/development/compiling/compiling_for_linuxbsd.html#requirements)
+        pip install --user zstandard
+        # AccessKit
         python misc/scripts/install_accesskit.py
-        python misc/scripts/install_winrt.py
+        # ANGLE (improved compatibility renderer on outdated OpenGL drivers and ARM)
+        python misc/scripts/install_angle.py
+        # Windows stuff
         python misc/scripts/install_d3d12_sdk_windows.py
         # Don't clutter the working directory while installing llvm-mingw
         dir=$(mktemp -d -p ${{ runner.temp }})
@@ -228,6 +219,8 @@ runs:
       if: ${{ steps.cache-export-templates-restore.outputs.cache-hit != 'true' && runner.os == 'macOS' && inputs.platform == 'macos' }}
       run: |
         brew install scons
+        # zstandard is required for Python versions under 3.14 (see: https://docs.godotengine.org/en/stable/engine_details/development/compiling/compiling_for_linuxbsd.html#requirements)
+        pip install --user zstandard
         ./misc/scripts/install_vulkan_sdk_macos.sh
         # Not sure why but on mac we need to cd to the folder before running these or it errors
         (cd misc/scripts && python install_accesskit.py)
@@ -242,11 +235,14 @@ runs:
         # ubuntu's scons is not new enough, so install through pip instead.
         pipx ensurepath
         pipx install scons
+        # zstandard is required for Python versions under 3.14 (see: https://docs.godotengine.org/en/stable/engine_details/development/compiling/compiling_for_linuxbsd.html#requirements)
+        pip install --user zstandard
+        # AccessKit
     - name: Set Up Emscripten Dependency (Linux -> Web)
-      uses: emscripten-core/setup-emsdk@v15
+      uses: emscripten-core/setup-emsdk@v16
       if: ${{ steps.cache-export-templates-restore.outputs.cache-hit != 'true' && runner.os == 'Linux' && inputs.platform == 'web' }}
       with:
-        version: 4.0.23 # Docs currently recommend 4.0.0+: https://docs.godotengine.org/en/stable/engine_details/development/compiling/compiling_for_web.html#requirements
+        version: 6.0.13 # Docs currently recommend 6.0.12+: https://docs.godotengine.org/en/stable/engine_details/development/compiling/compiling_for_web.html#requirements
     - name: Build Templates
       id: build
       shell: bash
