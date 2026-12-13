@@ -1,5 +1,5 @@
 name: Build Export Templates
-description: Builds custom export templates for Godot for a particular platform and architecture. Should be run on macOS when building macOS export templates, and on Linux for all other platforms. Per the docs, when compiling Linux binaries you should run this action on a runner using the oldest supported Ubuntu version (currently 22.04 for non-pro users) and no higher (see https://docs.godotengine.org/en/stable/engine_details/development/compiling/compiling_for_linuxbsd.html#building-export-templates).
+description: Builds custom export templates for Godot for a particular platform and architecture. Should be run on macOS when building macOS export templates, and on Linux for all other platforms. Per the docs, when compiling on Linux you should run this action on a runner using the oldest supported Ubuntu version (currently 22.04 for non-pro users) and no higher (see https://docs.godotengine.org/en/stable/engine_details/development/compiling/compiling_for_linuxbsd.html#building-export-templates).
 inputs:
   version:
     description: "Godot version. If not provided, the latest will be pulled. This should be a ref to a branch, tag, or commit from the GitHub repo. Example values: '4.7', '4.7-stable', etc."
@@ -202,17 +202,19 @@ runs:
         pipx inject scons zstandard
         # AccessKit
         python misc/scripts/install_accesskit.py
-        # ANGLE (improved compatibility renderer on outdated OpenGL drivers and ARM)
+        # Get static ANGLE libraries (improved compatibility renderer on outdated OpenGL drivers and ARM)
         python misc/scripts/install_angle.py
         # Windows stuff
         python misc/scripts/install_d3d12_sdk_windows.py
         # Don't clutter the working directory while installing llvm-mingw
         dir=$(mktemp -d -p ${{ runner.temp }})
         cd ${dir}
-        wget "https://github.com/mstorsjo/llvm-mingw/releases/download/20260616/llvm-mingw-20260616-msvcrt-ubuntu-22.04-x86_64.tar.xz"
+        # Angle static libraries need to be built with "the same compiler and the same CRT" that we will use to compile Godot (see: https://docs.godotengine.org/en/stable/engine_details/development/compiling/compiling_for_windows.html#compiling-with-angle-support).
+        # For Windows arm64 the CRT is UCRT (See: https://github.com/godotengine/godot-angle-static/blob/godot-static/.github/workflows/ci.yaml)
+        wget "https://github.com/mstorsjo/llvm-mingw/releases/download/20261202/llvm-mingw-20261202-ucrt-ubuntu-22.04-x86_64.tar.xz"
         tar -xf *.tar.xz
-        llvm_dir=$(pwd)/$(ls -d --zero */)
-        echo "mingw-llvm-directory=${llvm_dir}" >> $GITHUB_OUTPUT
+        llvm_dir=$(pwd)/$(ls -d llvm-mingw-*/)
+        echo "mingw-llvm-directory=${llvm_dir%/}" >> $GITHUB_OUTPUT
     - name: Install Dependencies (macOS -> macOS)
       shell: bash
       working-directory: ${{ steps.working-directory.outputs.working-directory }}
@@ -289,12 +291,12 @@ runs:
             echo "Generate bundle check: ${generate_bundle}"
             echo "Compiling export template..."
             scons \
-              platform=${{ inputs.platform }} \
-              $( [[ -n "${arch}" ]] && printf %s "arch=${arch}" || true ) \
-              target=template_${target} \
-              $( [ "${{ inputs.platform }}" == "windows" ] && [ "${{ inputs.arch }}" == "arm64" ] && printf %s "use_llvm=yes" || true ) \
-              $( [ "${{ inputs.platform }}" == "web" ] && [ "${{ inputs.threads }}" == 'false' ] && printf %s "threads=no" || true ) \
-              production=yes \
+              platform=${{ inputs.platform }}
+              $( [[ -n "${arch}" ]] && printf %s "arch=${arch}" || true )
+              target=template_${target}
+              $( [ "${{ inputs.platform }}" == "windows" ] && [ "${{ inputs.arch }}" == "arm64" ] && printf %s "use_mingw=yes use_llvm=yes mingw_prefix=\"${{ steps.linux-to-windows-arm64-dependencies.outputs.mingw-llvm-directory }}\"" || true )
+              $( [ "${{ inputs.platform }}" == "web" ] && [ "${{ inputs.threads }}" == 'false' ] && printf %s "threads=no" || true )
+              production=yes
               $( [ "${generate_bundle}" == "true" ] && printf %s "generate_bundle=yes" || true )
             echo "Export template compiled!"
           done
