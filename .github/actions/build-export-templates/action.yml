@@ -221,8 +221,6 @@ runs:
       if: ${{ steps.cache-export-templates-restore.outputs.cache-hit != 'true' && runner.os == 'macOS' && inputs.platform == 'macos' }}
       run: |
         brew install scons
-        # zstandard is required for Python versions under 3.14 (see: https://docs.godotengine.org/en/stable/engine_details/development/compiling/compiling_for_linuxbsd.html#requirements)
-        pipx inject scons zstandard
         ./misc/scripts/install_vulkan_sdk_macos.sh
         # Not sure why but on mac we need to cd to the folder before running these or it errors
         (cd misc/scripts && python install_accesskit.py)
