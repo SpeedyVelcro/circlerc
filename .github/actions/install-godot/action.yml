@@ -49,7 +49,7 @@ runs:
       run: |
         BIN_DIR=${{ runner.temp }}/godot-bin
         mkdir -p $BIN_DIR
-        if [ "${{ inputs.platform }}" == "macos."* ]; then
+        if [[ "${{ inputs.platform }}" == "macos."* ]]; then
           mv Godot.app/Contents/MacOS/Godot $BIN_DIR/godot
           if [ "${{ runner.os }}" == "macOS" ]; then
             sudo codesign --sign - --force --preserve-metadata=entitlements,requirements,flags,runtime $BIN_DIR/godot
