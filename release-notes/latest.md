@@ -9,6 +9,7 @@
 
 ### Fixes
 - Achievement popup animations no longer pauses while pause menu is opened.
+- The circle now draws under enemy cars, as intended.
 
 ### Technicals
 - Updated Godot Engine to 4.8
