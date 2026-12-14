@@ -210,8 +210,8 @@ runs:
         dir=$(mktemp -d -p ${{ runner.temp }})
         cd ${dir}
         # Angle static libraries need to be built with "the same compiler and the same CRT" that we will use to compile Godot (see: https://docs.godotengine.org/en/stable/engine_details/development/compiling/compiling_for_windows.html#compiling-with-angle-support).
-        # For Windows arm64 the CRT is UCRT (See: https://github.com/godotengine/godot-angle-static/blob/godot-static/.github/workflows/ci.yaml)
-        wget "https://github.com/mstorsjo/llvm-mingw/releases/download/20261202/llvm-mingw-20261202-ucrt-ubuntu-22.04-x86_64.tar.xz"
+        # For Windows arm64 the CRT is UCRT and llvm-mingw version is 20251118 (See: https://github.com/godotengine/godot-angle-static/blob/godot-static/.github/workflows/ci.yaml)
+        wget "https://github.com/mstorsjo/llvm-mingw/releases/download/20251118/llvm-mingw-20251118-ucrt-ubuntu-22.04-x86_64.tar.xz"
         tar -xf *.tar.xz
         llvm_dir=$(pwd)/$(ls -d llvm-mingw-*/)
         echo "mingw-llvm-directory=${llvm_dir%/}" >> $GITHUB_OUTPUT
@@ -295,7 +295,8 @@ runs:
               platform=${{ inputs.platform }} \
               $( [[ -n "${arch}" ]] && printf %s "arch=${arch}" || true ) \
               target=template_${target} \
-              $( [ "${{ inputs.platform }}" == "windows" ] && [ "${{ inputs.arch }}" == "arm64" ] && printf %s "use_mingw=yes use_llvm=yes mingw_prefix=\"${{ steps.linux-to-windows-arm64-dependencies.outputs.mingw-llvm-directory }}\"" || true ) \
+              $( [ "${{ inputs.platform }}" == "windows" ] && [ "${{ inputs.arch }}" == "arm64" ] && printf %s "use_mingw=yes use_llvm=yes" || true ) \
+              "$( [ "${{ inputs.platform }}" == "windows" ] && [ "${{ inputs.arch }}" == "arm64" ] && printf %s mingw_prefix="${{ steps.linux-to-windows-arm64-dependencies.outputs.mingw-llvm-directory }}" || true )" \
               $( [ "${{ inputs.platform }}" == "web" ] && [ "${{ inputs.threads }}" == 'false' ] && printf %s "threads=no" || true ) \
               production=yes \
               $( [ "${generate_bundle}" == "true" ] && printf %s "generate_bundle=yes" || true )
