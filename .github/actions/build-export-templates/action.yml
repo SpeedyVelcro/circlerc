@@ -250,7 +250,10 @@ runs:
       run: |
         export SCRIPT_AES256_ENCRYPTION_KEY="${{ inputs.encryption-key }}"
         if [ "${{ inputs.platform }}" == "windows" ] && [ "${{ inputs.arch }}" == "arm64" ]; then
-          export MINGW_PREFIX="${{ steps.linux-to-windows-arm64-dependencies.outputs.mingw-llvm-directory }}"
+          # mingw_prefix arg on scons doesn't seem to be enough? Not sure why
+          # since the docs suggest otherwise (i.e. that mingw_prefix is what you
+          # use if it is not in your path).
+          export PATH="${{ steps.linux-to-windows-arm64-dependencies.outputs.mingw-llvm-directory }}/bin:${PATH}"
         fi
         echo "Enumerating targets..."
         targets=()
