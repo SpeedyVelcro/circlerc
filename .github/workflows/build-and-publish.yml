@@ -175,4 +175,39 @@ jobs:
             "${{ needs.get-tag.outputs.tag }}" \
             --repo "${{ github.repository }}" \
             --notes-file ${formatted_notes_file}
-
+  publish-itch-io:
+    name: Publish (itch.io)
+    needs: [get-tag, build]
+    runs-on: ubuntu-latest
+    environment: itch-io
+    if: ${{ github.event_name == 'release' || ( inputs.invoked && inputs.tag != '' ) }}
+    steps:
+      - name: Download butler # TODO: cache butler
+        run: |
+          curl -L -o output.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip output.zip
+          rm output.zip
+      - name: Download Builds
+        uses: actions/download-artifact@v8
+        with:
+          name: builds
+          skip-decompress: false
+          merge-multiple: true
+      - name: Push Builds
+        run: |
+          export BUTLER_API_KEY="${{ secrets.ITCH_IO_BUTLER_API_KEY }}"
+          # TODO: Unzip first, because uploading archives is slower than uploading directories.
+          BUILDS=('windows-x86_64' 'windows-x86_32' 'windows-arm64' 'macos-universal' 'web')
+          for build in "${BUILDS[@]}"; do
+            ./butler push \
+              ${{ env.GAME_SLUG }}-${build}-${{ needs.get-tag.outputs.tag }}.zip \
+              ${{ env.ITCH_IO_USER_SLUG }}/${{ env.ITCH_IO_GAME_SLUG }}:${build} \
+              --userversion ${{ needs.get-tag.outputs.tag }}
+          done
+          TARBUILDS=('linux-x86_64' 'linux-x86_32' 'linux-arm64')
+          for tarbuild in "${TARBUILDS[@]}"; do
+            ./butler push \
+              ${{ env.GAME_SLUG }}-${tarbuild}-${{ needs.get-tag.outputs.tag }}.tar.gz \
+              ${{ env.ITCH_IO_USER_SLUG }}/${{ env.ITCH_IO_GAME_SLUG }}:${build} \
+              --userversion ${{ needs.get-tag.outputs.tag }}
+          done
