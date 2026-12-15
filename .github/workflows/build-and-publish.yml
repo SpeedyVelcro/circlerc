@@ -210,6 +210,6 @@ jobs:
           for tarbuild in "${TARBUILDS[@]}"; do
             ./butler push \
               ${{ env.GAME_SLUG }}-${tarbuild}-${{ needs.get-tag.outputs.tag }}.tar.gz \
-              ${{ env.ITCH_IO_USER_SLUG }}/${{ env.ITCH_IO_GAME_SLUG }}:${build} \
+              ${{ env.ITCH_IO_USER_SLUG }}/${{ env.ITCH_IO_GAME_SLUG }}:${tarbuild} \
               --userversion ${{ needs.get-tag.outputs.tag }}
           done
